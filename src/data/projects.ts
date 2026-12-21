@@ -19,14 +19,14 @@ export const projects: Project[] = [
     name: "Floe",
     label: "Data contract runtime",
     description:
-      "A data contract runtime written in Rust with Polars. It checks incoming data against a contract before it reaches the trusted layer.",
+      "A data contract runtime in Python, built on Polars. It checks incoming files against a YAML contract before they reach the trusted layer.",
     url: "https://github.com/OpenLakeForge/floe",
     linkLabel: "View on GitHub",
-    stack: ["Rust", "Polars", "Arrow", "Data Contracts"],
+    stack: ["Python", "Polars", "Arrow", "Iceberg", "Delta Lake"],
     command: "floe run -c config.yml",
     highlights: [
-      "Schema checks and data contracts on incoming files.",
-      "Built to plug into an existing lakehouse.",
+      "Accepted rows go to Parquet, Iceberg or Delta Lake; rejected rows go to quarantine with a run report.",
+      "A lightweight gate behind extract/load tools like dlt or Airbyte.",
     ],
   },
 ];
