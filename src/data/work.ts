@@ -49,17 +49,4 @@ export const selectedWork: CaseStudy[] = [
     stack: ["Databricks", "dbt", "Spark SQL", "Fivetran", "Medallion"],
     proofs: [{ value: "40 → 2 min", label: "Legacy job runtime", featured: true }],
   },
-  {
-    client: "Safran",
-    context: "AWS ETL industrialization",
-    summary:
-      "Took a pandas script that processed a single CSV and turned it into a production ETL on AWS Glue and Spark, in four months.",
-    details: [
-      "Rewrote the pandas prototype in PySpark to run distributed on AWS Glue",
-      "Set up the cloud infrastructure with Terraform",
-      "Added orchestration and data-quality checks so it could run in production",
-    ],
-    stack: ["AWS Glue", "PySpark", "Python", "Terraform"],
-    proofs: [{ value: "4 months", label: "From proof of concept to production", featured: true }],
-  },
 ];
