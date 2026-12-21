@@ -8,11 +8,8 @@ import SectionHeader from "./SectionHeader.astro";
     <SectionHeader id="recommendations" number="05" title="Recommendations" />
     <div class="section-lead">
       <h2 id="recommendations-title" class="recommendations-heading">
-        What collaborators <em>say.</em>
+        What people I’ve <em>worked with say.</em>
       </h2>
-      <p class="section-intro">
-        Feedback from people who worked with me on complex data platforms and client engagements.
-      </p>
     </div>
 
     <div class="recommendations-grid">
@@ -24,7 +21,7 @@ import SectionHeader from "./SectionHeader.astro";
               <span>LinkedIn · {recommendation.date}</span>
             </header>
             <blockquote>
-              {recommendation.quote.map((paragraph) => (
+              {(recommendation.excerpt ?? recommendation.quote).map((paragraph) => (
                 <p>{paragraph}</p>
               ))}
             </blockquote>

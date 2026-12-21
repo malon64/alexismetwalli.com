@@ -15,6 +15,10 @@ export const recommendations: Recommendation[] = [
       "I particularly valued his ability to turn an idea into a concrete solution, from design through to production, with a strong focus on delivery and results.",
       "I recommend him to any team looking for an autonomous, committed, and impact-driven technical professional.",
     ],
+    excerpt: [
+      "Alexis is highly skilled, curious, and learns extremely quickly. Above all, he is a real driving force within a team: he identifies opportunities for improvement, proposes solutions, and never hesitates to tackle technical debt.",
+      "I particularly valued his ability to turn an idea into a concrete solution, from design through to production, with a strong focus on delivery and results.",
+    ],
   },
   {
     name: "Vireak Eng",
@@ -27,6 +31,10 @@ export const recommendations: Recommendation[] = [
       "I particularly appreciated his reliability, commitment, and team spirit. He consistently went beyond his responsibilities, contributed to the team dynamic, and earned the trust of both colleagues and customers.",
       "Alexis also demonstrates strong technical curiosity through his analyses and research. His ability to experiment, learn, and make complex topics accessible is a real asset.",
       "I highly recommend Alexis for his technical expertise, adaptability, commitment, and constructive approach to complex environments.",
+    ],
+    excerpt: [
+      "He joined during a challenging team transition and quickly gained an understanding of the environment, business needs, and technical constraints. Over time, he took on greater responsibility for technical decisions, always with a pragmatic, project-focused approach.",
+      "I particularly appreciated his reliability, commitment, and team spirit.",
     ],
   },
 ];

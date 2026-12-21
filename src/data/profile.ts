@@ -8,7 +8,7 @@ export const profile = {
   location: "Paris · Remote",
   contactEmail: "contact@alexismetwalli.com",
   intro:
-    "As a freelancer, I help data teams assess, modernize, and industrialize their data platforms—from business requirements to production infrastructure.",
+    "Freelance data engineer in Paris. I build and fix data platforms on Databricks, AWS and Azure, from the data model down to the infrastructure.",
   technologies: ["Databricks", "Apache Spark", "dbt", "AWS / Azure", "Terraform"],
 } as const;
 

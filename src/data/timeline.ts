@@ -8,23 +8,21 @@ export const timeline: TimelineEntry[] = [
     role: "Data Platform Engineer",
     mission: "Redion",
     summary:
-      "Built and operated AWS ingestion workflows across domains of 200–300 tables, cutting selected pipeline runtimes by 75%.",
+      "Building and running AWS ingestion pipelines for domains of 200–300 tables. Cut selected pipelines from 4 h to 1 h.",
   },
   {
     period: "Jul 2026",
     organization: "Onepoint",
     role: "Data Platform Engineer",
     mission: "Arkose",
-    summary:
-      "Assessed the existing data platform and defined prioritized recommendations for its evolution.",
+    summary: "Audited the data platform and wrote a prioritized list of improvements.",
   },
   {
     period: "Feb – Jun 2026",
     organization: "Onepoint",
     role: "Data Engineer",
     mission: "Audemars Piguet",
-    summary:
-      "Migrated legacy Talend workloads to dbt and Databricks while preserving their business outputs.",
+    summary: "Migrated legacy Talend jobs to dbt on Databricks with identical business outputs.",
   },
   {
     period: "Jan – Dec 2025",
@@ -32,7 +30,7 @@ export const timeline: TimelineEntry[] = [
     role: "Data Engineer / Databricks",
     mission: "Sonepar",
     summary:
-      "Led a large Azure Databricks platform and improved performance, quality, and data-product integration.",
+      "Technical lead on a large Azure Databricks platform: performance, data quality, data products.",
   },
   {
     period: "Oct 2024 – Jan 2025",
@@ -40,7 +38,7 @@ export const timeline: TimelineEntry[] = [
     role: "AWS Data Engineer & DevOps",
     mission: "Safran",
     summary:
-      "Industrialized a pandas proof of concept into a production AWS Glue and Spark ETL in four months.",
+      "Turned a pandas proof of concept into a production AWS Glue and Spark ETL in four months.",
   },
   {
     period: "Apr – Oct 2024",

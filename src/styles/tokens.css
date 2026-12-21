@@ -23,7 +23,7 @@
   --font-serif: "Newsreader Variable", Georgia, serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   --shell: min(1280px, calc(100vw - 64px));
-  --section-space: clamp(6rem, 11vw, 10.5rem);
+  --section-space: clamp(3.5rem, 6vw, 6rem);
   --radius: 2px;
 }
 
@@ -51,6 +51,6 @@ html[data-theme="dark"] {
 @media (max-width: 640px) {
   :root {
     --shell: calc(100vw - 36px);
-    --section-space: 5.5rem;
+    --section-space: 3.5rem;
   }
 }

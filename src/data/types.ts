@@ -55,6 +55,8 @@ export interface Recommendation {
   profileUrl: string;
   date: string;
   quote: string[];
+  /** Short verbatim extract shown on the page; the full quote stays in llms.txt. */
+  excerpt?: string[];
 }
 
 export interface EducationEntry {
