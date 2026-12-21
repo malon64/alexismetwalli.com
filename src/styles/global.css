@@ -466,6 +466,10 @@ html[data-theme="dark"] .theme-toggle__sun {
   margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
 }
 
+.section-lead:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
 .section-lead > .section-intro {
   width: 100%;
   justify-self: start;
@@ -842,7 +846,7 @@ html[data-theme="dark"] .theme-toggle__sun {
 .recommendation-card {
   display: flex;
   flex-direction: column;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
   background: var(--color-card-surface);
 }
 
@@ -859,26 +863,20 @@ html[data-theme="dark"] .theme-toggle__sun {
 .recommendation-card blockquote {
   display: grid;
   gap: 1rem;
-  margin: 1.25rem 0 1.5rem;
+  margin: 1.5rem 0 2rem;
   color: var(--color-copy);
-  font-size: clamp(0.9rem, 1.15vw, 1.02rem);
-  line-height: 1.7;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.65;
 }
 
 .recommendation-card blockquote p:first-child::before {
+  display: block;
+  height: 1.75rem;
   color: var(--color-accent);
   content: "“";
   font-family: var(--font-serif);
-  font-size: 2rem;
-  line-height: 0;
-}
-
-.recommendation-card blockquote p:last-child::after {
-  color: var(--color-accent);
-  content: "”";
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  line-height: 0;
+  font-size: 3.5rem;
+  line-height: 1;
 }
 
 .recommendation-card footer {
@@ -900,6 +898,7 @@ html[data-theme="dark"] .theme-toggle__sun {
   color: var(--color-muted);
   font-size: 0.72rem;
   line-height: 1.5;
+  min-height: 3em;
 }
 
 .recommendations-link {
