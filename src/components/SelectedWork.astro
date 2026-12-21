@@ -7,12 +7,7 @@ import SectionHeader from "./SectionHeader.astro";
 <section class="section shell" aria-labelledby="references-title">
   <SectionHeader id="references" number="03" title="Selected work" />
   <div class="section-lead">
-    <h2 id="references-title" class="references-heading">
-      Platforms taken over, <em>modernized, and made reliable.</em>
-    </h2>
-    <p class="section-intro">
-      A few selected engagements, focused on problems solved rather than a wall of logos.
-    </p>
+    <h2 id="references-title" class="references-heading">Recent <em>missions.</em></h2>
   </div>
   <div class="case-studies">
     {selectedWork.map((study, index) => <CaseStudyCard study={study} index={index} />)}

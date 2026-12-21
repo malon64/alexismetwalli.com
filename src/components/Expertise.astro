@@ -5,12 +5,7 @@ import SectionHeader from "./SectionHeader.astro";
 
 <section class="section section--expertise" aria-labelledby="expertise-title">
   <div class="shell">
-    <SectionHeader
-      id="expertise"
-      number="02"
-      title="Expertise"
-      intro="What I can take ownership of, and how I deliver it."
-    />
+    <SectionHeader id="expertise" number="02" title="Expertise" />
     <h2 id="expertise-title" class="sr-only">Expertise</h2>
 
     <div class="expertise-list">
@@ -23,7 +18,7 @@ import SectionHeader from "./SectionHeader.astro";
               <p>{area.description}</p>
             </header>
             <div class="expertise-row__capabilities">
-              <h4>What I can do</h4>
+              <h4>What I do</h4>
               <ul>
                 {area.capabilities.map((capability) => (
                   <li>{capability}</li>
@@ -31,7 +26,7 @@ import SectionHeader from "./SectionHeader.astro";
               </ul>
             </div>
             <div class="expertise-row__methods">
-              <h4>How I deliver it</h4>
+              <h4>Tools</h4>
               <ul aria-label={area.title + " technologies and methods"}>
                 {area.methods.map((method) => (
                   <li>{method}</li>
