@@ -6,4 +6,6 @@
   "assets": {
     "directory": "./dist",
   },
+  // Empty block enables Cloudflare preview deployments for pull request branches.
+  "previews": {},
 }
