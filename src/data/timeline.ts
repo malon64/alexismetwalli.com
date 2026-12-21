@@ -2,13 +2,13 @@ import type { EducationEntry, TimelineEntry } from "./types";
 
 export const timeline: TimelineEntry[] = [
   {
-    period: "Sep 2026 – Present",
+    period: "Sep – Dec 2026",
     organization: "Freelance",
     organizationLabel: "Independent",
     role: "Data Platform Engineer",
     mission: "Redion",
     summary:
-      "Building and running AWS ingestion pipelines for domains of 200–300 tables. Cut selected pipelines from 4 h to 1 h.",
+      "Built and ran AWS ingestion pipelines for domains of 200–300 tables. Cut selected pipelines from 4 h to 1 h.",
   },
   {
     period: "Jul 2026",

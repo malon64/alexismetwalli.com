@@ -3,9 +3,9 @@ import type { CaseStudy } from "./types";
 export const selectedWork: CaseStudy[] = [
   {
     client: "Redion",
-    context: "AWS ingestion platform · freelance mission",
+    context: "AWS ingestion platform · freelance mission · Sep – Dec 2026",
     summary:
-      "I build and run the AWS ingestion pipelines for business domains of 200 to 300 tables each, splitting my time between production support and new development.",
+      "I built and ran the AWS ingestion pipelines for business domains of 200 to 300 tables each, splitting my time between production support and new development.",
     details: [
       "Ingestion workflows on Glue, DMS, S3, Step Functions, Lambda and Redshift",
       "Moved legacy pipelines onto one standard, reusable ingestion pattern",
