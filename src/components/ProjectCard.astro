@@ -14,7 +14,10 @@ const { project, index } = Astro.props;
     <span>0{index + 1} / {project.label}</span>
     <span aria-hidden="true">↗</span>
   </div>
-  <h3>{project.name}</h3>
+  <div class="project-card__title">
+    <img src={project.logo} alt="" loading="lazy" decoding="async" />
+    <h3>{project.name}</h3>
+  </div>
   <p class="project-card__description">{project.description}</p>
   <ul class="project-card__highlights">
     {project.highlights.map((highlight) => <li>{highlight}</li>)}

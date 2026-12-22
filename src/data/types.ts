@@ -19,6 +19,8 @@ export interface ExpertiseArea {
 export interface Project {
   name: string;
   label: string;
+  /** Path under public/, shown next to the project name. */
+  logo: string;
   description: string;
   url: string;
   linkLabel: string;

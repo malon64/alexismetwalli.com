@@ -3,21 +3,23 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     name: "OpenLakeForge",
-    label: "Lakehouse platform",
+    label: "Lakehouse platform · beta",
+    logo: "/logos/openlakeforge.svg",
     description:
-      "A self-hosted lakehouse platform for small data teams. It runs locally, on AWS or on Azure.",
+      "An open-source lakehouse that runs in your own infrastructure, for data teams that have to keep their data in-house.",
     url: "https://openlakeforge.dev",
     linkLabel: "Visit openlakeforge.dev",
-    stack: ["Iceberg", "Trino", "dbt", "Dagster", "Terraform", "Helm"],
-    command: "olf deploy --provider local",
+    stack: ["Iceberg", "Trino", "dlt", "dbt", "Dagster", "Kubernetes"],
+    command: "olf init && olf infra deploy",
     highlights: [
-      "Orchestration, observability, governance and metadata in one modular stack.",
-      "The same Terraform and Helm setup for every environment.",
+      "dlt, Floe and dbt on Trino over Iceberg, orchestrated by Dagster, tested as one platform.",
+      "Runs locally, on Scaleway, OVHcloud or your own K3s cluster; AWS and Azure in preview.",
     ],
   },
   {
     name: "Floe",
     label: "Data contract runtime",
+    logo: "/logos/floe.png",
     description:
       "A data contract runtime in Python, built on Polars. It checks incoming files against a YAML contract before they reach the trusted layer.",
     url: "https://github.com/OpenLakeForge/floe",
