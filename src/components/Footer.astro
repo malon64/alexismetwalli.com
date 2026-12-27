@@ -1,14 +1,19 @@
 ---
 import { profile, socialLinks } from "../data/profile";
+import { ui } from "../data/ui";
+import { getLocale } from "../i18n";
+
+const locale = getLocale(Astro.currentLocale);
+const t = ui[locale].footer;
 ---
 
 <footer class="site-footer">
   <div class="shell site-footer__inner">
     <div>
-      <p>{profile.name}</p>
-      <span>{profile.title}</span>
+      <p>{profile[locale].name}</p>
+      <span>{profile[locale].title}</span>
     </div>
-    <nav aria-label="Social links">
+    <nav aria-label={t.socialLinks}>
       {
         socialLinks.map((link) => (
           <a href={link.href} target="_blank" rel="noopener noreferrer">
@@ -19,7 +24,7 @@ import { profile, socialLinks } from "../data/profile";
     </nav>
     <div class="site-footer__meta">
       <span>© {new Date().getFullYear()} Alexis Metwalli</span>
-      <span>Built with Astro.</span>
+      <span>{t.builtWith}</span>
     </div>
   </div>
 </footer>

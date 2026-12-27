@@ -1,57 +1,37 @@
 ---
 import { Database, GitBranch, MessagesSquare, ServerCog } from "@lucide/astro";
+import { ui } from "../data/ui";
+import { getLocale } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
+
+const t = ui[getLocale(Astro.currentLocale)].about;
+const icons = [MessagesSquare, Database, GitBranch, ServerCog];
 ---
 
 <section class="section shell" aria-labelledby="about-title">
-  <SectionHeader id="about" number="01" title="About" />
+  <SectionHeader id="about" number="01" title={t.title} />
   <div class="about-grid">
-    <h2 id="about-title">One person for the whole chain, <em>from need to production.</em></h2>
+    <h2 id="about-title">{t.heading[0]} <em>{t.heading[1]}</em></h2>
     <div class="about-copy">
-      <p>
-        I can sit with the business to understand the need, design the data model, write the
-        pipelines, and set up the infrastructure they run on. Nothing gets lost between the analyst,
-        the engineer and the ops team.
-      </p>
-      <p>
-        It also means I make technical choices knowing who will use the data and who will run the
-        platform.
-      </p>
+      {t.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </div>
 
-  <ol class="delivery-chain" aria-label="End-to-end delivery capabilities">
-    <li>
-      <div class="delivery-chain__topline">
-        <span>01</span>
-        <MessagesSquare aria-hidden="true" />
-      </div>
-      <strong>Understand</strong>
-      <p>Find out which decision the data has to support.</p>
-    </li>
-    <li>
-      <div class="delivery-chain__topline">
-        <span>02</span>
-        <Database aria-hidden="true" />
-      </div>
-      <strong>Model</strong>
-      <p>Data models and contracts that match how the business works.</p>
-    </li>
-    <li>
-      <div class="delivery-chain__topline">
-        <span>03</span>
-        <GitBranch aria-hidden="true" />
-      </div>
-      <strong>Transform</strong>
-      <p>Tested pipelines that the next person can maintain.</p>
-    </li>
-    <li>
-      <div class="delivery-chain__topline">
-        <span>04</span>
-        <ServerCog aria-hidden="true" />
-      </div>
-      <strong>Operate</strong>
-      <p>Compute, storage, deployment and monitoring.</p>
-    </li>
+  <ol class="delivery-chain" aria-label={t.chainLabel}>
+    {
+      t.chain.map((step, index) => {
+        const Icon = icons[index]!;
+        return (
+          <li>
+            <div class="delivery-chain__topline">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <Icon aria-hidden="true" />
+            </div>
+            <strong>{step.title}</strong>
+            <p>{step.text}</p>
+          </li>
+        );
+      })
+    }
   </ol>
 </section>

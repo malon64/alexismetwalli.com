@@ -1,19 +1,24 @@
 ---
 import { profile, socialLinks } from "../data/profile";
+import { ui } from "../data/ui";
+import { getLocale } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = ui[locale];
 ---
 
 <section class="section section--contact" aria-labelledby="contact-title">
   <div class="shell">
-    <SectionHeader id="contact" number="07" title="Contact" />
+    <SectionHeader id="contact" number="07" title={t.contact.title} />
     <div class="contact-layout">
       <div>
-        <p class="contact-pretitle">Need a data engineer for a project or a migration?</p>
-        <h2 id="contact-title">Let’s <em>talk.</em></h2>
+        <p class="contact-pretitle">{t.contact.lead}</p>
+        <h2 id="contact-title">{t.contact.heading[0]} <em>{t.contact.heading[1]}</em></h2>
       </div>
       <div class="contact-actions">
-        <a class="contact-email" href={"mailto:" + profile.contactEmail}>
-          {profile.contactEmail}<span aria-hidden="true">↗</span>
+        <a class="contact-email" href={"mailto:" + profile[locale].contactEmail}>
+          {profile[locale].contactEmail}<span aria-hidden="true">↗</span>
         </a>
         <ul>
           {
@@ -22,7 +27,7 @@ import SectionHeader from "./SectionHeader.astro";
                 <a href={link.href} target="_blank" rel="noopener noreferrer">
                   {link.label}
                   <span aria-hidden="true">↗</span>
-                  <span class="sr-only"> (opens in a new tab)</span>
+                  <span class="sr-only"> {t.newTab}</span>
                 </a>
               </li>
             ))

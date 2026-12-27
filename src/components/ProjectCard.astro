@@ -1,5 +1,7 @@
 ---
 import type { Project } from "../data/types";
+import { ui } from "../data/ui";
+import { getLocale } from "../i18n";
 
 interface Props {
   project: Project;
@@ -7,6 +9,7 @@ interface Props {
 }
 
 const { project, index } = Astro.props;
+const t = ui[getLocale(Astro.currentLocale)];
 ---
 
 <article class="project-card">
@@ -23,12 +26,12 @@ const { project, index } = Astro.props;
     {project.highlights.map((highlight) => <li>{highlight}</li>)}
   </ul>
   <p class="project-card__command"><span>$</span> {project.command}</p>
-  <ul class="project-card__stack" aria-label={project.name + " technologies"}>
+  <ul class="project-card__stack" aria-label={`${t.work.technologies} · ${project.name}`}>
     {project.stack.map((item) => <li>{item}</li>)}
   </ul>
   <a href={project.url} target="_blank" rel="noopener noreferrer">
     {project.linkLabel}
     <span aria-hidden="true">→</span>
-    <span class="sr-only"> (opens in a new tab)</span>
+    <span class="sr-only"> {t.newTab}</span>
   </a>
 </article>

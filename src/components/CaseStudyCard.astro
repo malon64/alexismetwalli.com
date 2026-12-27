@@ -1,5 +1,8 @@
 ---
 import type { CaseStudy } from "../data/types";
+import { ui } from "../data/ui";
+import { getLocale, workPath } from "../i18n";
+import CaseStudyProofs from "./CaseStudyProofs.astro";
 
 interface Props {
   study: CaseStudy;
@@ -7,6 +10,8 @@ interface Props {
 }
 
 const { study, index } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = ui[locale].work;
 ---
 
 <article class="case-study">
@@ -18,22 +23,17 @@ const { study, index } = Astro.props;
     <div class="case-study__lead">
       <h3>{study.client}</h3>
       <p>{study.summary}</p>
+      <a class="text-link case-study__link" href={workPath(locale, study.slug)}>
+        {t.read}<span class="sr-only"> {study.client}</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
     <ul class="case-study__details">
       {study.details.map((detail) => <li>{detail}</li>)}
     </ul>
   </div>
-  <dl class="case-study__proofs">
-    {
-      study.proofs.map((proof) => (
-        <div class:list={{ "case-proof--featured": proof.featured }}>
-          <dt>{proof.value}</dt>
-          <dd>{proof.label}</dd>
-        </div>
-      ))
-    }
-  </dl>
-  <ul class="case-study__stack" aria-label={"Technologies used for " + study.client}>
+  <CaseStudyProofs proofs={study.proofs} />
+  <ul class="case-study__stack" aria-label={`${t.technologies} · ${study.client}`}>
     {study.stack.map((item) => <li>{item}</li>)}
   </ul>
 </article>

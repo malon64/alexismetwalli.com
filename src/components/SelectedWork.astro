@@ -1,15 +1,23 @@
 ---
 import { selectedWork } from "../data/work";
 import CaseStudyCard from "./CaseStudyCard.astro";
+import { ui } from "../data/ui";
+import { getLocale } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = ui[locale];
 ---
 
 <section class="section shell" aria-labelledby="references-title">
-  <SectionHeader id="references" number="03" title="Selected work" />
+  <SectionHeader id="references" number="03" title={t.work.title} />
   <div class="section-lead">
-    <h2 id="references-title" class="references-heading">Recent <em>missions.</em></h2>
+    <h2 id="references-title" class="references-heading">
+      {t.work.heading[0]}
+      <em>{t.work.heading[1]}</em>
+    </h2>
   </div>
   <div class="case-studies">
-    {selectedWork.map((study, index) => <CaseStudyCard study={study} index={index} />)}
+    {selectedWork[locale].map((study, index) => <CaseStudyCard study={study} index={index} />)}
   </div>
 </section>

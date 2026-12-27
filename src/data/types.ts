@@ -1,6 +1,8 @@
+import type { Localized } from "../i18n";
+
 export interface NavLink {
   label: string;
-  href: `#${string}`;
+  href: string;
 }
 
 export interface SocialLink {
@@ -30,6 +32,8 @@ export interface Project {
 }
 
 export interface CaseStudy {
+  /** Shared by both languages, so the pages stay paired. */
+  slug: string;
   client: string;
   context: string;
   summary: string;
@@ -40,6 +44,17 @@ export interface CaseStudy {
     label: string;
     featured?: boolean;
   }[];
+  period: string;
+  role: string;
+  /** Freelance, or the consulting firm behind the mission. */
+  through: string;
+  page: {
+    title: string;
+    description: string;
+    sections: { heading: string; paragraphs: string[] }[];
+  };
+  /** Name of the matching entry in recommendations.ts. */
+  recommendedBy?: string;
 }
 
 export interface TimelineEntry {
@@ -55,7 +70,7 @@ export interface Recommendation {
   name: string;
   role: string;
   profileUrl: string;
-  date: string;
+  date: Localized<string>;
   quote: string[];
   /** Short verbatim extract shown on the page; the full quote stays in llms.txt. */
   excerpt?: string[];

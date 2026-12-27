@@ -36,11 +36,20 @@ To inspect the production build locally:
 ## Project structure
 
     src/
-    ├── components/  Page sections and reusable cards
-    ├── data/        Typed profile, service, project, work, and timeline content
+    ├── components/  Page sections, case study page and reusable cards
+    ├── data/        Typed content in English and French, plus interface text (ui.ts)
+    ├── i18n.ts      Languages and localized paths
     ├── layouts/     Shared document metadata and structured data
     ├── pages/       Static routes
     └── styles/      Design tokens, typography, and global styles
+
+## Languages and case studies
+
+English is served at the root and French under /fr/, with the same path in both languages. All text
+lives in src/data as `{ en, fr }` objects, so the type check fails if a translation is missing.
+
+Each entry of src/data/work.ts gets its own page at /work/<slug>/ and /fr/work/<slug>/. Use the same
+slug in both languages.
 
 ## Deployment
 

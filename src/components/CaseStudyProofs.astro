@@ -1,0 +1,20 @@
+---
+import type { CaseStudy } from "../data/types";
+
+interface Props {
+  proofs: CaseStudy["proofs"];
+}
+
+const { proofs } = Astro.props;
+---
+
+<dl class="case-study__proofs">
+  {
+    proofs.map((proof) => (
+      <div class:list={{ "case-proof--featured": proof.featured }}>
+        <dt>{proof.value}</dt>
+        <dd>{proof.label}</dd>
+      </div>
+    ))
+  }
+</dl>
