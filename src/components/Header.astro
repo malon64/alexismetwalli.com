@@ -2,22 +2,16 @@
 import { Moon, Sun } from "@lucide/astro";
 import { navLinks, profile } from "../data/profile";
 import { ui } from "../data/ui";
-import { alternatePaths, getLocale, homePaths } from "../i18n";
+import { getLocale, homePaths } from "../i18n";
 
 const locale = getLocale(Astro.currentLocale);
 const otherLocale = locale === "en" ? "fr" : "en";
 const t = ui[locale].header;
-const alternates = alternatePaths(Astro.url.pathname);
-const isHome = alternates.en === "/";
 ---
 
 <header class="site-header">
   <div class="site-header__inner shell">
-    <a
-      class="brand"
-      href={isHome ? "#top" : homePaths[locale]}
-      aria-label={isHome ? t.backToTop : t.backToHome}
-    >
+    <a class="brand" href="#top" aria-label={t.backToTop}>
       <span class="brand__mark" aria-hidden="true">AM</span>
       <span>{profile[locale].name}</span>
     </a>
@@ -29,7 +23,7 @@ const isHome = alternates.en === "/";
 
       <a
         class="language-switch"
-        href={alternates[otherLocale]}
+        href={homePaths[otherLocale]}
         hreflang={otherLocale}
         lang={otherLocale}
         aria-label={t.otherLanguage}

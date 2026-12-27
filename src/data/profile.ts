@@ -1,4 +1,4 @@
-import { homePaths, type Localized } from "../i18n";
+import type { Localized } from "../i18n";
 import type { NavLink, SocialLink } from "./types";
 
 const shared = {
@@ -28,25 +28,24 @@ export const profile = {
   },
 } satisfies Localized<unknown>;
 
-// Links carry the home path so they also work from the case study pages.
 export const navLinks: Localized<NavLink[]> = {
   en: [
-    { label: "About", href: `${homePaths.en}#about` },
-    { label: "Expertise", href: `${homePaths.en}#expertise` },
-    { label: "Selected work", href: `${homePaths.en}#references` },
-    { label: "Open Source", href: `${homePaths.en}#open-source` },
-    { label: "Recommendations", href: `${homePaths.en}#recommendations` },
-    { label: "Experience", href: `${homePaths.en}#experience` },
-    { label: "Contact", href: `${homePaths.en}#contact` },
+    { label: "About", href: "#about" },
+    { label: "Expertise", href: "#expertise" },
+    { label: "Selected work", href: "#references" },
+    { label: "Open Source", href: "#open-source" },
+    { label: "Recommendations", href: "#recommendations" },
+    { label: "Experience", href: "#experience" },
+    { label: "Contact", href: "#contact" },
   ],
   fr: [
-    { label: "À propos", href: `${homePaths.fr}#about` },
-    { label: "Expertise", href: `${homePaths.fr}#expertise` },
-    { label: "Missions", href: `${homePaths.fr}#references` },
-    { label: "Open source", href: `${homePaths.fr}#open-source` },
-    { label: "Recommandations", href: `${homePaths.fr}#recommendations` },
-    { label: "Parcours", href: `${homePaths.fr}#experience` },
-    { label: "Contact", href: `${homePaths.fr}#contact` },
+    { label: "À propos", href: "#about" },
+    { label: "Expertise", href: "#expertise" },
+    { label: "Missions", href: "#references" },
+    { label: "Open source", href: "#open-source" },
+    { label: "Recommandations", href: "#recommendations" },
+    { label: "Parcours", href: "#experience" },
+    { label: "Contact", href: "#contact" },
   ],
 };
 

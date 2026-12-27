@@ -6,52 +6,37 @@ import "../styles/global.css";
 import { certifications, expertise } from "../data/expertise";
 import { profile as profiles, socialLinks } from "../data/profile";
 import { ui } from "../data/ui";
-import { alternatePaths, getLocale } from "../i18n";
+import { getLocale, homePaths } from "../i18n";
 
 interface Props {
   title?: string;
   description?: string;
-  type?: "website" | "article";
-  /** Page-specific schema.org nodes, added next to the Person. */
-  schema?: object[];
 }
 
 const locale = getLocale(Astro.currentLocale);
 const profile = profiles[locale];
 const t = ui[locale];
 
-const {
-  title = t.siteTitle,
-  description = profile.description,
-  type = "website",
-  schema = [],
-} = Astro.props;
+const { title = t.siteTitle, description = profile.description } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const alternates = alternatePaths(Astro.url.pathname);
 const absolute = (path: string) => new URL(path, Astro.site).toString();
 const socialImageURL = new URL("/og.png", Astro.site);
-const structuredData = {
+const personSchema = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": absolute("/#person"),
-      name: profile.name,
-      url: absolute("/"),
-      image: absolute("/alexis-metwalli.jpg"),
-      jobTitle: profile.title,
-      description: profile.description,
-      email: profile.contactEmail,
-      address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
-      knowsAbout: [...new Set(expertise[locale].flatMap(({ methods }) => methods))],
-      hasCredential: certifications.map((name) => ({
-        "@type": "EducationalOccupationalCredential",
-        name,
-      })),
-      sameAs: socialLinks.map(({ href }) => href),
-    },
-    ...schema,
-  ],
+  "@type": "Person",
+  name: profile.name,
+  url: absolute("/"),
+  image: absolute("/alexis-metwalli.jpg"),
+  jobTitle: profile.title,
+  description: profile.description,
+  email: profile.contactEmail,
+  address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
+  knowsAbout: [...new Set(expertise[locale].flatMap(({ methods }) => methods))],
+  hasCredential: certifications.map((name) => ({
+    "@type": "EducationalOccupationalCredential",
+    name,
+  })),
+  sameAs: socialLinks.map(({ href }) => href),
 };
 ---
 
@@ -79,13 +64,13 @@ const structuredData = {
     </script>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="alternate" hreflang="en" href={absolute(alternates.en)} />
-    <link rel="alternate" hreflang="fr" href={absolute(alternates.fr)} />
-    <link rel="alternate" hreflang="x-default" href={absolute(alternates.en)} />
+    <link rel="alternate" hreflang="en" href={absolute(homePaths.en)} />
+    <link rel="alternate" hreflang="fr" href={absolute(homePaths.fr)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(homePaths.en)} />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-friendly summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <meta property="og:type" content={type} />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />
@@ -98,7 +83,7 @@ const structuredData = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <title>{title}</title>
   </head>
   <body id="top">

@@ -7,7 +7,7 @@ import { contributions, projects } from "../data/projects";
 import { recommendations, recommendationsUrl } from "../data/recommendations";
 import { education, timeline } from "../data/timeline";
 import { selectedWork } from "../data/work";
-import { homePaths, workPath } from "../i18n";
+import { homePaths } from "../i18n";
 
 const profile = profiles.en;
 const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join("\n");
@@ -50,8 +50,6 @@ ${selectedWork.en
     (study) => `### ${study.client} — ${study.context}
 
 ${study.summary}
-
-Case study: ${absolute(workPath("en", study.slug))} (French: ${absolute(workPath("fr", study.slug))})
 
 ${list(study.details)}
 
