@@ -1,15 +1,21 @@
 ---
 import { recommendations, recommendationsUrl } from "../data/recommendations";
+import { ui } from "../data/ui";
+import { getLocale } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = ui[locale];
 ---
 
 <section class="section section--recommendations" aria-labelledby="recommendations-title">
   <div class="shell">
-    <SectionHeader id="recommendations" number="05" title="Recommendations" />
+    <SectionHeader id="recommendations" number="05" title={t.recommendations.title} />
     <div class="section-lead">
       <h2 id="recommendations-title" class="recommendations-heading">
-        In their own <em>words.</em>
+        {t.recommendations.heading[0]}{" "}<em>{t.recommendations.heading[1]}</em>
       </h2>
+      {t.recommendations.note && <p class="section-intro">{t.recommendations.note}</p>}
     </div>
 
     <div class="recommendations-grid">
@@ -18,9 +24,9 @@ import SectionHeader from "./SectionHeader.astro";
           <article class="recommendation-card">
             <header class="recommendation-card__topline">
               <span>{String(index + 1).padStart(2, "0")}</span>
-              <span>LinkedIn · {recommendation.date}</span>
+              <span>LinkedIn · {recommendation.date[locale]}</span>
             </header>
-            <blockquote>
+            <blockquote lang="en">
               {(recommendation.excerpt ?? recommendation.quote).map((paragraph) => (
                 <p>{paragraph}</p>
               ))}
@@ -28,9 +34,9 @@ import SectionHeader from "./SectionHeader.astro";
             <footer>
               <a href={recommendation.profileUrl} target="_blank" rel="noopener noreferrer">
                 {recommendation.name} <span aria-hidden="true">↗</span>
-                <span class="sr-only"> (opens LinkedIn in a new tab)</span>
+                <span class="sr-only"> {t.newTabLinkedIn}</span>
               </a>
-              <p>{recommendation.role}</p>
+              <p lang="en">{recommendation.role}</p>
             </footer>
           </article>
         ))
@@ -43,8 +49,9 @@ import SectionHeader from "./SectionHeader.astro";
       target="_blank"
       rel="noopener noreferrer"
     >
-      View all recommendations on LinkedIn <span aria-hidden="true">↗</span>
-      <span class="sr-only"> (opens in a new tab)</span>
+      {t.recommendations.all}
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only"> {t.newTab}</span>
     </a>
   </div>
 </section>

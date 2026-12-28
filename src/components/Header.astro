@@ -1,33 +1,55 @@
 ---
 import { Moon, Sun } from "@lucide/astro";
 import { navLinks, profile } from "../data/profile";
+import { ui } from "../data/ui";
+import { getLocale, homePaths } from "../i18n";
+
+const locale = getLocale(Astro.currentLocale);
+const otherLocale = locale === "en" ? "fr" : "en";
+const t = ui[locale].header;
 ---
 
 <header class="site-header">
   <div class="site-header__inner shell">
-    <a class="brand" href="#top" aria-label="Back to top">
+    <a class="brand" href="#top" aria-label={t.backToTop}>
       <span class="brand__mark" aria-hidden="true">AM</span>
-      <span>{profile.name}</span>
+      <span>{profile[locale].name}</span>
     </a>
 
     <div class="site-header__actions">
-      <nav class="desktop-nav" aria-label="Main navigation">
-        {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      <nav class="desktop-nav" aria-label={t.mainNavigation}>
+        {navLinks[locale].map((link) => <a href={link.href}>{link.label}</a>)}
       </nav>
 
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+      <a
+        class="language-switch"
+        href={homePaths[otherLocale]}
+        hreflang={otherLocale}
+        lang={otherLocale}
+        aria-label={t.otherLanguage}
+        title={t.otherLanguage}>{otherLocale.toUpperCase()}</a
+      >
+
+      <button
+        class="theme-toggle"
+        type="button"
+        data-theme-toggle
+        data-label-light={t.switchToLight}
+        data-label-dark={t.switchToDark}
+        aria-label={t.switchTheme}
+      >
         <Moon class="theme-toggle__moon" aria-hidden="true" />
         <Sun class="theme-toggle__sun" aria-hidden="true" />
       </button>
 
       <details class="mobile-nav">
-        <summary aria-label="Open navigation">
-          <span>Menu</span>
+        <summary aria-label={t.openNavigation}>
+          <span>{t.menu}</span>
           <span class="mobile-nav__icon" aria-hidden="true"></span>
         </summary>
-        <nav aria-label="Mobile navigation">
+        <nav aria-label={t.mobileNavigation}>
           {
-            navLinks.map((link, index) => (
+            navLinks[locale].map((link, index) => (
               <a href={link.href}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 {link.label}
@@ -46,10 +68,10 @@ import { navLinks, profile } from "../data/profile";
 
   const updateThemeControl = () => {
     const isDark = document.documentElement.dataset.theme === "dark";
-    const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+    const label = isDark ? themeToggle?.dataset.labelLight : themeToggle?.dataset.labelDark;
 
-    themeToggle?.setAttribute("aria-label", label);
-    themeToggle?.setAttribute("title", label);
+    themeToggle?.setAttribute("aria-label", label ?? "");
+    themeToggle?.setAttribute("title", label ?? "");
     themeToggle?.setAttribute("aria-pressed", String(isDark));
     themeMeta?.setAttribute("content", isDark ? "#141612" : "#f1eee5");
   };

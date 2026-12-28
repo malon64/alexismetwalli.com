@@ -193,6 +193,22 @@ ol {
   color: var(--color-accent);
 }
 
+.language-switch {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.language-switch:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 .theme-toggle svg {
   width: 16px;
   height: 16px;
@@ -1196,7 +1212,7 @@ html[data-theme="dark"] .theme-toggle__sun {
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .desktop-nav {
     display: none;
   }
@@ -1267,7 +1283,9 @@ html[data-theme="dark"] .theme-toggle__sun {
     font-family: var(--font-mono);
     font-size: 0.65rem;
   }
+}
 
+@media (max-width: 800px) {
   .section-header {
     grid-template-columns: 1fr;
     gap: 1.5rem;

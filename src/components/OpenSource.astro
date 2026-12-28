@@ -1,32 +1,37 @@
 ---
 import { contributions, projects } from "../data/projects";
 import ProjectCard from "./ProjectCard.astro";
+import { ui } from "../data/ui";
+import { getLocale } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = ui[locale];
 ---
 
 <section class="section section--dark" aria-labelledby="open-source-title">
   <div class="shell">
-    <SectionHeader id="open-source" number="04" title="Open Source" inverted />
+    <SectionHeader id="open-source" number="04" title={t.openSource.title} inverted />
     <div class="section-lead section-lead--inverted">
       <h2 id="open-source-title" class="open-source-heading">
-        Open-source <em>side projects.</em>
+        {t.openSource.heading[0]}{" "}<em>{t.openSource.heading[1]}</em>
       </h2>
       <p class="section-intro">
-        Two tools I’m building around problems I keep running into on client platforms.
+        {t.openSource.intro}
       </p>
     </div>
     <div class="projects-grid">
-      {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+      {projects[locale].map((project, index) => <ProjectCard project={project} index={index} />)}
     </div>
     <div class="contributions">
-      <span>CONTRIBUTIONS</span>
+      <span>{t.openSource.contributions}</span>
       <ul>
         {
           contributions.map((contribution) => (
             <li>
               <a href={contribution.href} target="_blank" rel="noopener noreferrer">
                 {contribution.name} <span aria-hidden="true">↗</span>
-                <span class="sr-only"> (opens in a new tab)</span>
+                <span class="sr-only"> {t.newTab}</span>
               </a>
             </li>
           ))

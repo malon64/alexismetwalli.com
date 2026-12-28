@@ -3,31 +3,45 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/newsreader";
 import "@fontsource/ibm-plex-mono/400.css";
 import "../styles/global.css";
-import { profile, socialLinks } from "../data/profile";
+import { certifications, expertise } from "../data/expertise";
+import { profile as profiles, socialLinks } from "../data/profile";
+import { ui } from "../data/ui";
+import { getLocale, homePaths } from "../i18n";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const {
-  title = "Alexis Metwalli — Freelance Data Platform Engineer",
-  description = profile.description,
-} = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const profile = profiles[locale];
+const t = ui[locale];
+
+const { title = t.siteTitle, description = profile.description } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const absolute = (path: string) => new URL(path, Astro.site).toString();
 const socialImageURL = new URL("/og.png", Astro.site);
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  url: Astro.site?.toString(),
+  url: absolute("/"),
+  image: absolute("/alexis-metwalli.jpg"),
   jobTitle: profile.title,
+  description: profile.description,
+  email: profile.contactEmail,
+  address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
+  knowsAbout: [...new Set(expertise[locale].flatMap(({ methods }) => methods))],
+  hasCredential: certifications.map((name) => ({
+    "@type": "EducationalOccupationalCredential",
+    name,
+  })),
   sameAs: socialLinks.map(({ href }) => href),
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -50,17 +64,20 @@ const personSchema = {
     </script>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="en" href={absolute(homePaths.en)} />
+    <link rel="alternate" hreflang="fr" href={absolute(homePaths.fr)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(homePaths.en)} />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-friendly summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={socialImageURL} />
-    <meta property="og:image:alt" content="Alexis Metwalli — Freelance Data Platform Engineer" />
+    <meta property="og:image:alt" content={t.siteTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -70,7 +87,7 @@ const personSchema = {
     <title>{title}</title>
   </head>
   <body id="top">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{t.skipToContent}</a>
     <slot />
   </body>
 </html>

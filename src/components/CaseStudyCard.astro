@@ -1,5 +1,7 @@
 ---
 import type { CaseStudy } from "../data/types";
+import { ui } from "../data/ui";
+import { getLocale } from "../i18n";
 
 interface Props {
   study: CaseStudy;
@@ -7,6 +9,7 @@ interface Props {
 }
 
 const { study, index } = Astro.props;
+const t = ui[getLocale(Astro.currentLocale)].work;
 ---
 
 <article class="case-study">
@@ -33,7 +36,7 @@ const { study, index } = Astro.props;
       ))
     }
   </dl>
-  <ul class="case-study__stack" aria-label={"Technologies used for " + study.client}>
+  <ul class="case-study__stack" aria-label={`${t.technologies} · ${study.client}`}>
     {study.stack.map((item) => <li>{item}</li>)}
   </ul>
 </article>

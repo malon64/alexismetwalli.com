@@ -2,22 +2,26 @@
 // (https://llmstxt.org). Generated from the same data files as the page, so it stays in sync.
 import type { APIRoute } from "astro";
 import { certifications, expertise } from "../data/expertise";
-import { profile, socialLinks } from "../data/profile";
+import { profile as profiles, socialLinks } from "../data/profile";
 import { contributions, projects } from "../data/projects";
 import { recommendations, recommendationsUrl } from "../data/recommendations";
 import { education, timeline } from "../data/timeline";
 import { selectedWork } from "../data/work";
+import { homePaths } from "../i18n";
 
+const profile = profiles.en;
 const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join("\n");
 
 export const GET: APIRoute = ({ site }) => {
   const url = site?.toString() ?? "https://alexismetwalli.com/";
+  const absolute = (path: string) => new URL(path, url).toString();
 
   const body = `# ${profile.name} — ${profile.title}
 
 > ${profile.description} ${profile.intro}
 
 - Website: ${url}
+- French version: ${absolute(homePaths.fr)}
 - Location: Paris, France · hybrid / remote
 - Contact: ${profile.contactEmail}
 ${socialLinks.map(({ label, href }) => `- ${label}: ${href}`).join("\n")}
@@ -27,7 +31,7 @@ implement tested transformations, and provision the infrastructure to run it rel
 
 ## Expertise
 
-${expertise
+${expertise.en
   .map(
     (area) => `### ${area.title}
 
@@ -41,7 +45,7 @@ Tools: ${area.methods.join(", ")}`,
 
 ## Selected work
 
-${selectedWork
+${selectedWork.en
   .map(
     (study) => `### ${study.client} — ${study.context}
 
@@ -56,7 +60,7 @@ Stack: ${study.stack.join(", ")}`,
 
 ## Professional experience
 
-${timeline
+${timeline.en
   .map(
     (entry) =>
       `- ${entry.period} · ${entry.mission} · ${entry.role} (${entry.organization}): ${entry.summary}`,
@@ -65,7 +69,7 @@ ${timeline
 
 ## Open-source projects
 
-${projects
+${projects.en
   .map(
     (project) => `### [${project.name}](${project.url}) — ${project.label}
 
@@ -85,12 +89,12 @@ ${list(certifications)}
 
 ## Education
 
-${list(education.map((entry) => `${entry.period} · ${entry.institution} — ${entry.program} (${entry.location})`))}
+${list(education.en.map((entry) => `${entry.period} · ${entry.institution} — ${entry.program} (${entry.location})`))}
 
 ## Recommendations
 
 ${recommendations
-  .map((rec) => `> ${rec.quote.join(" ")}\n>\n> — ${rec.name}, ${rec.role} (${rec.date})`)
+  .map((rec) => `> ${rec.quote.join(" ")}\n>\n> — ${rec.name}, ${rec.role} (${rec.date.en})`)
   .join("\n\n")}
 
 More on LinkedIn: ${recommendationsUrl}

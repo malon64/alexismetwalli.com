@@ -1,16 +1,21 @@
 ---
 import { expertise } from "../data/expertise";
+import { ui } from "../data/ui";
+import { getLocale } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
+
+const locale = getLocale(Astro.currentLocale);
+const t = ui[locale];
 ---
 
 <section class="section section--expertise" aria-labelledby="expertise-title">
   <div class="shell">
-    <SectionHeader id="expertise" number="02" title="Expertise" />
-    <h2 id="expertise-title" class="sr-only">Expertise</h2>
+    <SectionHeader id="expertise" number="02" title={t.expertise.title} />
+    <h2 id="expertise-title" class="sr-only">{t.expertise.title}</h2>
 
     <div class="expertise-list">
       {
-        expertise.map((area) => (
+        expertise[locale].map((area) => (
           <article class="expertise-row">
             <header>
               <span class="card-index">{area.index}</span>
@@ -18,7 +23,7 @@ import SectionHeader from "./SectionHeader.astro";
               <p>{area.description}</p>
             </header>
             <div class="expertise-row__capabilities">
-              <h4>What I do</h4>
+              <h4>{t.expertise.capabilities}</h4>
               <ul>
                 {area.capabilities.map((capability) => (
                   <li>{capability}</li>
@@ -26,8 +31,8 @@ import SectionHeader from "./SectionHeader.astro";
               </ul>
             </div>
             <div class="expertise-row__methods">
-              <h4>Tools</h4>
-              <ul aria-label={area.title + " technologies and methods"}>
+              <h4>{t.expertise.tools}</h4>
+              <ul aria-label={`${t.expertise.tools} · ${area.title}`}>
                 {area.methods.map((method) => (
                   <li>{method}</li>
                 ))}

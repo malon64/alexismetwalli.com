@@ -37,10 +37,16 @@ To inspect the production build locally:
 
     src/
     ├── components/  Page sections and reusable cards
-    ├── data/        Typed profile, service, project, work, and timeline content
+    ├── data/        Typed content in English and French, plus interface text (ui.ts)
+    ├── i18n.ts      Languages and their home paths
     ├── layouts/     Shared document metadata and structured data
     ├── pages/       Static routes
     └── styles/      Design tokens, typography, and global styles
+
+## Languages
+
+English is served at the root and French under /fr/. All text lives in src/data as `{ en, fr }`
+objects, so the type check fails if a translation is missing.
 
 ## Deployment
 

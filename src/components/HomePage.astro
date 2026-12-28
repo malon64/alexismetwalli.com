@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import About from "./About.astro";
+import Contact from "./Contact.astro";
+import Expertise from "./Expertise.astro";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import OpenSource from "./OpenSource.astro";
+import Recommendations from "./Recommendations.astro";
+import SelectedWork from "./SelectedWork.astro";
+import Timeline from "./Timeline.astro";
+---
+
+<BaseLayout>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <About />
+    <Expertise />
+    <SelectedWork />
+    <OpenSource />
+    <Recommendations />
+    <Timeline />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

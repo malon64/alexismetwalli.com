@@ -1,3 +1,5 @@
+import type { Localized } from "../i18n";
+
 export interface NavLink {
   label: string;
   href: `#${string}`;
@@ -55,7 +57,7 @@ export interface Recommendation {
   name: string;
   role: string;
   profileUrl: string;
-  date: string;
+  date: Localized<string>;
   quote: string[];
   /** Short verbatim extract shown on the page; the full quote stays in llms.txt. */
   excerpt?: string[];
